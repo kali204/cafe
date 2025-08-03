@@ -1,0 +1,428 @@
+/* ------------------------- */
+/* --- RESET & VARIABLES --- */
+/* ------------------------- */
+:root {
+    --bg-dark: #1a1a1a;
+    --bg-creamy: #f5f0e8;
+    --text-light: #f5f5f5;
+    --text-dark: #333;
+    --accent: #c89f7f;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    /* --- IMPROVEMENT 2: HIDE DEFAULT CURSOR --- */
+    cursor: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* --- IMPROVEMENT 4: ACCESSIBILITY FOCUS STATES --- */
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* ----------------- */
+/* --- UTILITIES --- */
+/* ----------------- */
+
+/* --- IMPROVEMENT 2: CUSTOM CURSOR (Requires JS) --- */
+/* Add a div with this class to your HTML and control its position with JS */
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--text-light);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+    z-index: 9999;
+    mix-blend-mode: difference;
+}
+
+/* Add this class via JS when hovering over links or interactive elements */
+.custom-cursor.hovered {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(245, 245, 245, 0.1);
+}
+
+.floating-element {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c89f7f"><path d="M12 2C9.24 2 7 4.24 7 7c0 2.25 1.41 4.16 3.33 4.81-.43.51-.76 1.09-.97 1.73-1.48-.68-2.58-2.16-2.86-3.88H5v2h1.1c.32 2.36 2.03 4.29 4.19 4.88-.13.62-.19 1.26-.19 1.92 0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5c-.66 0-1.3.13-1.88.37.57-1.41.92-2.92.98-4.52C16.59 4.16 18 2.25 18 0h-2c0 2.25-1.41 4.16-3.33 4.81-.43-.51-.76-1.09-.97-1.73C13.18 2.57 14.5 2 16 2h-4z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+    opacity: 0.15;
+    pointer-events: none;
+}
+.bean-2 { width: 80px; height: 80px; opacity: 0.1; }
+
+/* ----------------- */
+/* ----- HEADER ---- */
+/* ----------------- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    /* --- IMPROVEMENT 3: FROSTED GLASS EFFECT --- */
+    background-color: rgba(26, 26, 26, 0.2); /* Semi-transparent background */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* For Safari */
+    /* mix-blend-mode is removed as it conflicts with backdrop-filter */
+}
+
+.header__logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.header__nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 1rem;
+    position: relative;
+    padding-bottom: 0.25rem;
+}
+
+/* --- IMPROVEMENT 1: ENHANCED LINK UNDERLINE --- */
+.header__nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease-in-out;
+}
+.header__nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ----------------- */
+/* ----- HERO ------ */
+/* ----------------- */
+.section.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/images/hero_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.6);
+    z-index: -1;
+}
+
+.hero__title {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 12vw, 10rem);
+    text-align: center;
+    line-height: 0.9;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero__title span {
+    display: block;
+    opacity: 0;
+    transform: translateY(100%);
+}
+
+.hero__subtitle {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    opacity: 0;
+}
+
+/* ----------------- */
+/* ----- ABOUT ----- */
+/* ----------------- */
+.section.about {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 4rem;
+    align-items: center;
+    min-height: 100vh;
+    padding: 5rem 10%;
+    background-color: var(--bg-creamy);
+    color: var(--text-dark);
+    /* --- IMPROVEMENT 3: CLIP-PATH REVEAL (Initial State) --- */
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Add this class via JS ScrollTrigger when section is in view */
+.section.about.is-inview {
+    clip-path: circle(150% at 50% 50%);
+}
+
+.about__image {
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.about__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about__content .section-title {
+    text-align: left;
+    color: #a57f60;
+}
+
+.about__content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 40ch;
+}
+.about__content p:last-of-type {
+    margin-top: 1.5rem;
+}
+
+/* ----------------- */
+/* ----- MENU ------ */
+/* ----------------- */
+.section.menu {
+    min-height: 300vh;
+    position: relative;
+}
+
+.menu__sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.menu__title-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.menu__items {
+    display: flex;
+    align-items: center;
+    gap: 5vw;
+    position: absolute;
+    left: 40%;
+    padding: 0 5vw;
+}
+
+.menu__item {
+    flex-shrink: 0;
+    width: 30vw;
+    text-align: center;
+}
+
+.menu__item img {
+    width: 100%;
+    height: 40vw;
+    max-height: 60vh;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.menu__item:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.menu__item h3 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+.menu__item p {
+    font-size: 1rem;
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+/* ------------------- */
+/* ----- GALLERY ----- */
+/* ------------------- */
+.section.gallery {
+    padding: 5rem 5%;
+    background-color: var(--bg-creamy);
+    color: var(--text-dark);
+}
+
+.gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.gallery__item {
+    overflow: hidden;
+    border-radius: 8px;
+    height: 400px;
+    /* opacity: 0; <-- Removed or commented out */
+    transform: translateY(50px);
+}
+
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.gallery__item:hover img {
+    transform: scale(1.1);
+}
+
+/* ------------------- */
+/* ----- CONTACT ----- */
+/* ------------------- */
+.section.contact {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 5rem 5%;
+}
+
+.contact__content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact__content p {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    color: var(--text-light);
+    opacity: 0.7;
+}
+
+.contact__footer {
+    padding: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.5;
+}
+
+/* -------------------------- */
+/* ----- RESPONSIVE CSS ----- */
+/* -------------------------- */
+
+@media (max-width: 768px) {
+    /* Make menu title smaller and centered */
+    .menu__title-wrapper {
+        position: static;
+        transform: none;
+        padding: 4rem 2rem 2rem;
+        text-align: center;
+    }
+
+    /* Reset the sticky container for vertical stacking */
+    .menu__sticky-wrapper {
+        position: static;
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    /* Reset the items container for vertical flow */
+    .menu__items {
+        position: static;
+        flex-direction: column;
+        left: auto;
+        gap: 4rem;
+        padding: 0 2rem 4rem;
+    }
+
+    /* Make menu items take up more width on mobile */
+    .menu__item {
+        width: 80vw;
+        max-width: 350px;
+    }
+
+    .menu__item img {
+        height: 90vw; /* Taller images on mobile */
+        max-height: 400px;
+    }
+
+    /* Make the about section padding smaller on mobile */
+    .section.about {
+        padding: 4rem 5%;
+    }
+}
